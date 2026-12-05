@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz di Fisica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-formula {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .option-btn {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(15, 23, 42, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl leading-tight tracking-tight">Fisica Quiz</h1>
+                  
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openStudyMode()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 border border-slate-700">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span>Archivio & Formule</span>
+                </button>
+                <button id="nav-home-btn" onclick="goHome()" class="hidden px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition">
+                    Home
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- VIEW 1: HOME / MENU -->
+        <section id="view-home" class="fade-in space-y-6">
+            <!-- Hero Card -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-3 border border-cyan-500/30">
+                        Preparazione Esame di Fisica
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Quiz di Fisica
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                        Ogni domanda propone 4 risposte a scelta multipla mescolate casualmente. Dopo ogni risposta potrai verificare la formula e i passaggi completi.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="startQuiz('exam30', true)" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Simulazione Esame (30 Domande)
+                        </button>
+                        <button onclick="startQuiz('exam20', true)" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold backdrop-blur-sm transition border border-white/15">
+                            Quiz Rapido (20 Domande)
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative background SVG -->
+                <svg class="absolute right-0 bottom-0 w-64 h-64 text-indigo-500/10 transform translate-x-10 translate-y-10 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+                </svg>
+            </div>
+
+            <!-- Options Bar (Timer & Shuffle) -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">Impostazioni Sessione</h3>
+                        <p class="text-xs text-slate-500">Personalizza il timer e l'ordine delle domande</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="opt-timer" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" checked>
+                        <span class="text-sm font-medium text-slate-700">Cronometro attivo</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="opt-shuffle" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300" checked>
+                        <span class="text-sm font-medium text-slate-700">Mescola domande</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Grid of Modes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Full Training Card -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">ALLENAMENTO COMPLETO</span>
+                            <span class="text-xs font-semibold text-slate-400">127 Domande</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Tutte le 127 Domande</h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Affronta l'intero database dall'inizio alla fine oppure in ordine casuale per una preparazione totale.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="startQuiz('all', false)" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+                            In Ordine (1→127)
+                        </button>
+                        <button onclick="startQuiz('all', true)" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition border border-indigo-200">
+                            Casuali (127)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Blocks Card -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-700 text-xs font-bold">BLOCCHI TEMATICI / NUMERICI</span>
+                            <span class="text-xs font-semibold text-slate-400">4 Fasce</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Allenamento a Blocchi</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Studia a piccoli gruppi di circa 30 domande per memorizzare meglio formule e calcoli.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="startQuiz('block1')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 text-xs sm:text-sm font-semibold transition">
+                            Domande 1 – 30
+                        </button>
+                        <button onclick="startQuiz('block2')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 text-xs sm:text-sm font-semibold transition">
+                            Domande 31 – 60
+                        </button>
+                        <button onclick="startQuiz('block3')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 text-xs sm:text-sm font-semibold transition">
+                            Domande 61 – 90
+                        </button>
+                        <button onclick="startQuiz('block4')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 text-xs sm:text-sm font-semibold transition">
+                            Domande 91 – 127
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mistakes Review Banner (visible if there are saved mistakes) -->
+            <div id="mistakes-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 font-bold text-lg">
+                        !
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-950">Hai <span id="saved-mistakes-count">0</span> domande da ripassare</h4>
+                        <p class="text-xs sm:text-sm text-amber-800">Ripeti solo i quesiti che hai sbagliato nelle sessioni precedenti.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="startQuiz('mistakes')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition shadow-sm">
+                        Ripassa Errori
+                    </button>
+                    <button onclick="clearMistakes()" class="px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition" title="Azzera lista errori">
+                        Azzera
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ACTIVE QUIZ -->
+        <section id="view-quiz" class="hidden fade-in max-w-3xl mx-auto space-y-5">
+            <!-- Top Progress & Stats Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold" id="quiz-progress-text">Domanda 1 di 30</span>
+                        <span class="text-slate-400 hidden sm:inline" id="quiz-orig-id">ID PDF #1</span>
+                    </div>
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <span id="quiz-timer-badge" class="flex items-center gap-1 text-slate-600 font-mono-formula bg-slate-100 px-2.5 py-1 rounded-lg">
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="quiz-timer">00:00</span>
+                        </span>
+                        <span class="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                            <span>✓</span> <span id="quiz-score-correct">0</span>
+                        </span>
+                        <span class="flex items-center gap-1.5 text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">
+                            <span>✕</span> <span id="quiz-score-wrong">0</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- Progress bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-cyan-500 transition-all duration-300 rounded-full" style="width: 3%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md" id="question-badge">Quesito #1</span>
+                    <span class="text-xs text-slate-400 hidden sm:inline">Tasti rapidi: 1-4 per rispondere, Invio per proseguire</span>
+                </div>
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">
+                    Testo della domanda...
+                </h2>
+
+                <!-- 4 Options Container -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Formula / Explanation Box (Hidden until answered) -->
+                <div id="explanation-box" class="hidden mt-6 rounded-2xl p-5 border fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="explanation-icon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-white mt-0.5">
+                            ✓
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 id="explanation-title" class="font-bold text-base mb-1">Risposta Corretta!</h4>
+                            <div class="mt-2 bg-white/80 rounded-xl p-3.5 border border-slate-200/80">
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Formula e Svolgimento (dal PDF):</span>
+                                <p id="explanation-formula" class="font-mono-formula text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                    <button onclick="confirmQuitQuiz()" class="px-4 py-2.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 text-sm font-medium transition">
+                        Termina Sessione
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl bg-indigo-600 disabled:bg-slate-200 disabled:text-slate-400 hover:bg-indigo-500 text-white font-semibold shadow-sm transition flex items-center gap-2">
+                        <span id="next-btn-text">Prossima Domanda</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS -->
+        <section id="view-results" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 text-center">
+                <div id="result-badge-icon" class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl shadow-md">
+                    🏆
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">Sessione Completata!</h2>
+                <p id="result-subtitle" class="text-slate-500 text-sm sm:text-base mb-6">Ecco il riepilogo della tua prestazione</p>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Punteggio</span>
+                        <span id="res-score" class="text-2xl font-extrabold text-indigo-600">0/0</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Precisione</span>
+                        <span id="res-percent" class="text-2xl font-extrabold text-slate-900">0%</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Errori</span>
+                        <span id="res-wrong" class="text-2xl font-extrabold text-rose-600">0</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <span class="block text-xs font-semibold text-slate-400 uppercase">Tempo</span>
+                        <span id="res-time" class="text-2xl font-extrabold text-slate-700 font-mono-formula">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="res-retry-mistakes-btn" onclick="retrySessionMistakes()" class="hidden px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-sm transition">
+                        Ripassa gli Errori di questa Sessione
+                    </button>
+                    <button onclick="restartSameMode()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-sm transition">
+                        Rifai Quiz
+                    </button>
+                    <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition">
+                        Torna al Menu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wrong Answers Review List -->
+            <div id="res-mistakes-section" class="hidden space-y-4">
+                <h3 class="text-lg font-bold text-slate-800 px-1">Dettaglio Risposte Errate</h3>
+                <div id="res-mistakes-list" class="space-y-3">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: STUDY / ARCHIVE MODE -->
+        <section id="view-study" class="hidden fade-in space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Archivio Completo (127 Domande)</h2>
+                        <p class="text-sm text-slate-500">Cerca per parola chiave, numero domanda o formula</p>
+                    </div>
+                    <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition self-start sm:self-auto">
+                        ← Torna ai Quiz
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <input type="text" id="study-search" oninput="filterStudyList()" placeholder="Cerca es: Archimede, 2000 m, leva, potenza, ciclista, watt, attrito..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <div class="mt-2 text-xs text-slate-500 flex justify-between">
+                    <span id="study-count-label">Visualizzate 127 domande su 127</span>
+                </div>
+            </div>
+
+            <div id="study-list" class="space-y-3">
+                <!-- All 127 items rendered here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal for Confirmations (No native confirm/alert) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Conferma</h3>
+            <p id="modal-msg" class="text-sm text-slate-600 mb-6">Sei sicuro di voler terminare la sessione in corso?</p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Annulla</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Conferma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500">
+            Fisica Quiz • Tutte le 127 domande con risposte e formule risolutive
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================================
+        // DATABASE COMPLETO DELLE 127 DOMANDE ESTRATTE DAL PDF
+        // Ogni oggetto contiene:
+        // id: numero domanda (1-127)
+        // q: testo della domanda
+        // a: risposta corretta
+        // d: array di 3 distrattori plausibili (coerenti per unità/concetto o dal PDF)
+        // f: formula e spiegazione risolutiva dal PDF
+        // ============================================================================
+        const QUESTIONS_DB = [
+            {
+                id: 1,
+                q: "Dei canottieri percorrono 2000 m in 9 min, ad una frequenza di 25 colpi/min. Calcola quanto spazio percorrono con ogni colpo:",
+                a: "8,9 m",
+                d: ["11,2 m", "6,5 m", "14,4 m"],
+                f: "spazio = distanza / (colpi × min)\n= 2000 m : (25 × 9 min) = 2000 : 225 = 8,9 m"
+            },
+            {
+                id: 2,
+                q: "Dire quale di questi fattori NON influenza la pressione cui è sottoposto un oggetto immerso in un liquido:",
+                a: "Forma del contenitore del liquido",
+                d: ["Profondità di immersione", "Densità del liquido", "Accelerazione di gravità"],
+                f: "Legge di Stevino: P = d · g · h\nLa pressione idrostatica dipende solo da densità, gravità e profondità, NON dalla forma del contenitore."
+            },
+            {
+                id: 3,
+                q: "Due forze di intensità 100 N formano una coppia. La distanza tra di esse è di 20 cm; il momento della coppia vale:",
+                a: "20 Nm",
+                d: ["2000 Nm", "10 Nm", "40 Nm"],
+                f: "M = F1 × r + F2 × r\n= 100 N × 0,1 m + 100 N × 0,1 m = 10 + 10 = 20 Nm (oppure F × b = 100 N × 0,2 m = 20 Nm)"
+            },
+            {
+                id: 4,
+                q: "Due litri di acqua (calore specifico c = 4186 J/kg·K) alla temperatura di 20 °C vengono riscaldati fino a 35 °C. Calcola il calore scambiato nel processo:",
+                a: "125,6 kJ",
+                d: ["251,2 kJ", "62,8 kJ", "167,4 kJ"],
+                f: "Q = c · m · ΔT\nQ = 4186 J/(kg·K) × 2 kg × (35 - 20) °C = 125.580 J ≈ 125,6 kJ"
+            },
+            {
+                id: 5,
+                q: "Durante una tappa alpina un ciclista sviluppa una potenza di 300 W per 15 min; calcola il lavoro totale che produce:",
+                a: "270 kJ",
+                d: ["4,5 kJ", "180 kJ", "450 kJ"],
+                f: "L = P · t\nConverti minuti in secondi: 15 min = 900 s\nL = 300 W × 900 s = 270.000 J = 270 kJ"
+            },
+            {
+                id: 6,
+                q: "Il guadagno di una leva è definito come:",
+                a: "Fr / Fm",
+                d: ["Fm / Fr", "br / bm", "Fr × bm"],
+                f: "Guadagno meccanico G = Fr / Fm = bm / br\n(rapporto tra Forza resistente e Forza motrice)."
+            },
+            {
+                id: 7,
+                q: "Il punto di applicazione della spinta di Archimede si chiama:",
+                a: "Centro di carena",
+                d: ["Baricentro", "Metacentro", "Centro di massa"],
+                f: "Il punto di applicazione della spinta idrostatica di Archimede è il centro di carena (baricentro del volume di liquido spostato)."
+            },
+            {
+                id: 8,
+                q: "In una leva interfissa lunga 2 m il braccio della forza motrice vale 1,5 m. Calcolare quanto vale il guadagno:",
+                a: "3",
+                d: ["0,33", "1,33", "2,5"],
+                f: "Leva di 1° genere (fulcro in mezzo): br = L - bm = 2 - 1,5 = 0,5 m\nG = bm / br = 1,5 m / 0,5 m = 3 (leva vantaggiosa)"
+            },
+            {
+                id: 9,
+                q: "In una leva interresistente lunga 2 m il braccio della forza resistente vale 0,8 m. Calcolare quanto vale il guadagno:",
+                a: "2,5",
+                d: ["0,4", "1,5", "1,6"],
+                f: "Leva di 2° genere (resistenza in mezzo): il braccio motore coincide con tutta la leva (bm = 2 m).\nG = bm / br = 2 m / 0,8 m = 2,5"
+            },
+            {
+                id: 10,
+                q: "In quale di queste situazioni non si manifestano le forze apparenti?",
+                a: "Treno che procede a velocità costante",
+                d: ["Auto che affronta una curva", "Ascensore che accelera verso l'alto", "Giostra in rotazione"],
+                f: "Un treno che procede a velocità costante in linea retta è un sistema di riferimento inerziale, quindi non compaiono forze apparenti."
+            },
+            {
+                id: 11,
+                q: "L'articolazione del ginocchio è:",
+                a: "Una cerniera",
+                d: ["Uno snodo", "Una leva di secondo genere", "Un giunto sferico"],
+                f: "Dal punto di vista biomeccanico l'articolazione del ginocchio funziona principalmente come una cerniera (1 grado di libertà principale)."
+            },
+            {
+                id: 12,
+                q: "L'articolazione del piede è una leva:",
+                a: "Vantaggiosa",
+                d: ["Svantaggiosa", "Indifferente", "Interfissa"],
+                f: "Sollevandosi sulle punte, il fulcro è sulle dita, la resistenza (peso) al centro e la potenza al tallone (leva di 2° genere: sempre vantaggiosa)."
+            },
+            {
+                id: 13,
+                q: "L'articolazione della testa sul collo è:",
+                a: "Uno snodo",
+                d: ["Una cerniera", "Un incastro", "Una carrucola"],
+                f: "L'articolazione della testa sul collo permette rotazioni su più assi e si comporta come uno snodo."
+            },
+            {
+                id: 14,
+                q: "La grandezza elettrica di uscita di un trasduttore è:",
+                a: "Tensione",
+                d: ["Massa", "Pressione", "Temperatura"],
+                f: "Un trasduttore converte una grandezza fisica in un segnale elettrico, tipicamente una tensione (Volt)."
+            },
+            {
+                id: 15,
+                q: "La sensibilità di un normale righello da disegno vale:",
+                a: "1 mm",
+                d: ["1 cm", "0,1 mm", "0,5 cm"],
+                f: "La sensibilità è la più piccola variazione apprezzabile dallo strumento: su un normale righello corrisponde a 1 mm."
+            },
+            {
+                id: 16,
+                q: "Qual è l'unità di misura del coefficiente di attrito?",
+                a: "Non ce l'ha (è adimensionale)",
+                d: ["Newton (N)", "N/m", "Pascal (Pa)"],
+                f: "μ = Fa / N: essendo il rapporto tra due forze, le unità si semplificano. Il coefficiente di attrito è un numero puro (adimensionale)."
+            },
+            {
+                id: 17,
+                q: "Quale delle seguenti non è una modalità di trasmissione del calore?",
+                a: "Trasporto",
+                d: ["Conduzione", "Convezione", "Irraggiamento"],
+                f: "Le tre modalità di trasmissione del calore sono conduzione, convezione e irraggiamento. Il 'trasporto' non lo è."
+            },
+            {
+                id: 18,
+                q: "Quale di queste configurazioni di un'imbarcazione è più stabile?",
+                a: "Baricentro al di sotto del centro di carena",
+                d: ["Baricentro al di sopra del centro di carena", "Baricentro coincidente con la linea di galleggiamento", "Centro di carena al di sotto della chiglia"],
+                f: "Quando il baricentro (G) si trova al di sotto del centro di carena (C), la coppia di forze generata dallo sbandamento raddrizza lo scafo."
+            },
+            {
+                id: 19,
+                q: "Quale di queste forze non dipende dalla massa?",
+                a: "Forza elastica",
+                d: ["Forza peso", "Forza centripeta", "Forza di attrito radente su piano orizzontale"],
+                f: "La forza elastica segue la legge di Hooke: F = -k · x, che dipende solo dalla costante k della molla e dall'allungamento x."
+            },
+            {
+                id: 20,
+                q: "Quale di queste forze non è una forza apparente?",
+                a: "Forza centripeta",
+                d: ["Forza centrifuga", "Forza di Coriolis", "Forza di trascinamento"],
+                f: "La forza centripeta è una forza reale diretta verso il centro della traiettoria curva. La centrifuga e Coriolis sono forze apparenti."
+            },
+            {
+                id: 21,
+                q: "Quale di queste forze non è a lavoro nullo?",
+                a: "Resistenza del mezzo",
+                d: ["Forza centripeta", "Reazione vincolare su piano orizzontale", "Forza magnetica su carica in moto"],
+                f: "La resistenza del mezzo si oppone direttamente allo spostamento (angolo 180°), compiendo lavoro negativo (non nullo)."
+            },
+            {
+                id: 22,
+                q: "Quale di queste unità di misura non si riferisce all'energia?",
+                a: "W (Watt)",
+                d: ["J (Joule)", "kWh (kilowattora)", "cal (caloria)"],
+                f: "Il Watt (W = J/s) è l'unità di misura della potenza, non dell'energia."
+            },
+            {
+                id: 23,
+                q: "Quando un sistema massa-molla-smorzatore torna a riposo mediante oscillazioni smorzate si ha:",
+                a: "Smorzamento sottocritico",
+                d: ["Smorzamento critico", "Smorzamento sovracritico", "Risonanza armonica"],
+                f: "Si ha smorzamento sottocritico quando lo smorzamento è debole e il sistema oscilla con ampiezza decrescente prima di fermarsi."
+            },
+            {
+                id: 24,
+                q: "Quando un sistema massa-molla-smorzatore torna a riposo nel minor tempo possibile ha:",
+                a: "Smorzamento critico",
+                d: ["Smorzamento sottocritico", "Smorzamento sovracritico", "Moto armonico semplice"],
+                f: "Lo smorzamento critico consente al sistema di tornare nella posizione di equilibrio nel minor tempo possibile senza oscillare."
+            },
+            {
+                id: 25,
+                q: "Quanti gradi di libertà possiede un oggetto libero di muoversi nello spazio?",
+                a: "6",
+                d: ["3", "4", "9"],
+                f: "Un corpo rigido libero nello spazio possiede 6 gradi di libertà: 3 traslazionali (lungo x, y, z) e 3 rotazionali (attorno a x, y, z)."
+            },
+            {
+                id: 26,
+                q: "Quattro litri di acqua (calore specifico c = 4186 J/kg·K) alla temperatura di 20 °C vengono riscaldati fino a 35 °C. Calcola il calore scambiato nel processo:",
+                a: "251 kJ",
+                d: ["125,6 kJ", "502 kJ", "83,7 kJ"],
+                f: "Q = c · m · ΔT\nQ = 4186 J/(kg·K) × 4 kg × 15 °C = 251.160 J ≈ 251 kJ"
+            },
+            {
+                id: 27,
+                q: "Se un materiale ha un elevato modulo di Young vuol dire che:",
+                a: "È rigido",
+                d: ["È molto elastico e cedevole", "È fragile", "Ha bassa densità"],
+                f: "Il modulo di Young E = σ / ε misura la rigidezza di un materiale: più è alto, maggiore è lo sforzo necessario per deformarlo."
+            },
+            {
+                id: 28,
+                q: "Solo una delle forme di energia non fa parte dell'energia meccanica:",
+                a: "Energia termica",
+                d: ["Energia cinetica", "Energia potenziale gravitazionale", "Energia potenziale elastica"],
+                f: "L'energia meccanica totale è la somma di energia cinetica ed energia potenziale (gravitazionale ed elastica). L'energia termica non ne fa parte."
+            },
+            {
+                id: 29,
+                q: "Solo una delle seguenti forze NON produce lavoro:",
+                a: "Forza centripeta",
+                d: ["Forza peso (in caduta)", "Forza di attrito", "Forza motrice"],
+                f: "La forza centripeta è sempre perpendicolare alla velocità (spostamento istantaneo): L = F · s · cos(90°) = 0."
+            },
+            {
+                id: 30,
+                q: "Solo una delle seguenti forze NON si può manifestare in un sistema inerziale:",
+                a: "Forza apparente (nel PDF indicata con refuso 'forza di attrito radente', ma concettualmente la forza centrifuga/apparente)",
+                d: ["Forza gravitazionale", "Forza elastica", "Forza elettrostatica"],
+                f: "Nota: nel PDF alla domanda 30 è riportato 'Forza di attrito radente ??' come risposta segnata. In fisica, in un sistema inerziale non esistono le forze apparenti (es. centrifuga)."
+            },
+            {
+                id: 31,
+                q: "Solo una di queste forze NON dipende dalla massa:",
+                a: "Forza elastica",
+                d: ["Forza peso", "Forza centrifuga", "Forza d'inerzia"],
+                f: "La forza elastica (F = -k · x) dipende esclusivamente dalla costante elastica della molla e dalla deformazione, non dalla massa."
+            },
+            {
+                id: 32,
+                q: "Solo una di queste forze NON influenza il moto di un nuotatore:",
+                a: "Attrito radente",
+                d: ["Resistenza del mezzo", "Peso", "Spinta idrostatica"],
+                f: "In acqua agiscono spinta idrostatica, forza peso e resistenza viscosa/idrodinamica del mezzo, non l'attrito radente tra superfici solide."
+            },
+            {
+                id: 33,
+                q: "Solo una di queste forze NON modifica l'energia cinetica di un corpo:",
+                a: "Forza centripeta",
+                d: ["Forza di attrito", "Forza peso in caduta libera", "Forza elastica di una molla che si distende"],
+                f: "Per il teorema dell'energia cinetica ΔEc = L. Poiché la forza centripeta compie lavoro nullo (è perpendicolare al moto), non modifica il modulo della velocità né Ec."
+            },
+            {
+                id: 34,
+                q: "Solo una di queste unità di misura non si riferisce all'energia:",
+                a: "W",
+                d: ["J", "kWh", "kcal"],
+                f: "W (Watt) è l'unità di misura della potenza (Joule al secondo), mentre Joule, kWh e kcal misurano l'energia."
+            },
+            {
+                id: 35,
+                q: "Solo uno di questi fattori NON influenza il coefficiente di attrito radente μ tra due corpi:",
+                a: "Forma dei corpi",
+                d: ["Natura dei materiali a contatto", "Rugosità delle superfici", "Presenza di lubrificanti"],
+                f: "Il coefficiente di attrito radente μ dipende dalla natura e dallo stato delle superfici a contatto, NON dall'area o dalla forma dei corpi."
+            },
+            {
+                id: 36,
+                q: "Solo uno di questi parametri non rappresenta un grado di libertà rotazionale:",
+                a: "Centraggio",
+                d: ["Beccheggio", "Rollio", "Imbardata"],
+                f: "I tre gradi di libertà rotazionali sono rollio, beccheggio e imbardata. Il 'centraggio' non è un grado di libertà."
+            },
+            {
+                id: 37,
+                q: "Su una bicicletta sono montati una corona da 52 denti e un pignone da 13 denti. Se la circonferenza della ruota vale C = 2 m, quale distanza percorre la bici per ogni giro di pedivella?",
+                a: "8 m",
+                d: ["12 m", "10 m", "6 m"],
+                f: "d = (Nc / Np) × Cr\nd = (52 / 13) × 2 m = 4 × 2 m = 8 m"
+            },
+            {
+                id: 38,
+                q: "Su una bicicletta sono montati una corona da 48 denti e un pignone da 12 denti. Il rapporto di trasmissione vale:",
+                a: "4",
+                d: ["0,25", "36", "60"],
+                f: "rt = Nc / Np = 48 / 12 = 4"
+            },
+            {
+                id: 39,
+                q: "Trovare il volume della parte che emerge dall'acqua di un cubo di legno di densità 600 kg/m³ e di volume 2 m³:",
+                a: "0,8 m³",
+                d: ["1,2 m³", "0,6 m³", "1,4 m³"],
+                f: "V_immerso = V_tot × (d_corpo / d_acqua) = 2 × (600 / 1000) = 1,2 m³\nV_emerso = V_tot - V_immerso = 2 - 1,2 = 0,8 m³"
+            },
+            {
+                id: 40,
+                q: "Trovare il volume della parte immersa in acqua di un cubo di legno di densità 900 kg/m³ e di volume 2 m³:",
+                a: "1,8 m³",
+                d: ["0,2 m³", "0,9 m³", "1,1 m³"],
+                f: "Vi = V_tot × (d_corpo / d_acqua)\nVi = 2 m³ × (900 / 1000) = 1,8 m³"
+            },
+            {
+                id: 41,
+                q: "Un atleta corre i 5000 m in 14'. Calcola il suo passo:",
+                a: "2' 48'' min/km",
+                d: ["3' 12'' min/km", "2' 58'' min/km", "2' 30'' min/km"],
+                f: "P = t / d\n14 min = 14 × 60 = 840 s; 5000 m = 5 km\n840 s / 5 km = 168 s/km = 2 minuti e 48 secondi/km (2' 48'')"
+            },
+            {
+                id: 42,
+                q: "Un atleta corre i 5000 m in 14' 50''. Calcola il suo passo:",
+                a: "2' 58'' min/km",
+                d: ["2' 48'' min/km", "3' 05'' min/km", "2' 50'' min/km"],
+                f: "t_tot = 14 × 60 + 50 = 890 s\nt_km = 890 s / 5 km = 178 s/km = 2' 58'' min/km"
+            },
+            {
+                id: 43,
+                q: "Un atleta corre i 10000 m in 32'. Calcola il suo passo:",
+                a: "3' 12'' min/km",
+                d: ["3' 20'' min/km", "2' 55'' min/km", "3' 02'' min/km"],
+                f: "t_tot = 32 × 60 = 1920 s; d = 10 km\nP = 1920 s / 10 km = 192 s/km = 3' 12'' min/km"
+            },
+            {
+                id: 44,
+                q: "Un atleta corre i 200 m alla velocità media di 8,5 m/s. Il suo tempo finale è:",
+                a: "23,5 s",
+                d: ["17,0 s", "25,2 s", "21,8 s"],
+                f: "t = d / v = 200 m / 8,5 m/s = 23,5 s"
+            },
+            {
+                id: 45,
+                q: "Un atleta corre i 10000 m al passo di 2' 55'' min/km. Calcola il suo tempo finale:",
+                a: "29' 10''",
+                d: ["25' 50''", "30' 00''", "28' 30''"],
+                f: "Passo = 2 × 60 + 55 = 175 s/km\nT_finale = 175 s/km × 10 km = 1750 s = 29 minuti e 10 secondi (29' 10'')"
+            },
+            {
+                id: 46,
+                q: "Un atleta corre i 5000 m al passo di 3' 18'' /km. Calcola il suo tempo finale:",
+                a: "16' 30''",
+                d: ["15' 50''", "17' 10''", "16' 00''"],
+                f: "t_km = 3 × 60 + 18 = 198 s\nt_tot = 198 s × 5 km = 990 s = 16' 30''"
+            },
+            {
+                id: 47,
+                q: "Un atleta corre i 100 m in 11'', facendo dei passi di ampiezza 2 m: calcola la frequenza dei suoi passi:",
+                a: "4,5 Hz",
+                d: ["9,1 Hz", "2,2 Hz", "5,5 Hz"],
+                f: "Numero passi: n = d / L = 100 / 2 = 50 passi\nFrequenza: f = n / t = 50 / 11 s = 4,5 Hz"
+            },
+            {
+                id: 48,
+                q: "Un atleta corre le 100 yard in 9,9 s (1 yd = 0,9144 m). La sua velocità media vale:",
+                a: "9,2 m/s",
+                d: ["10,1 m/s", "8,4 m/s", "9,9 m/s"],
+                f: "d = 100 yd × 0,9144 m = 91,44 m\nVm = d / t = 91,44 m / 9,9 s = 9,2 m/s"
+            },
+            {
+                id: 49,
+                q: "Un'atleta corre per 15 min alla velocità media di 5 m/s. Quanta distanza percorre?",
+                a: "4,5 km",
+                d: ["3,0 km", "6,0 km", "7,5 km"],
+                f: "t = 15 min × 60 = 900 s\nd = t × Vm = 900 s × 5 m/s = 4500 m = 4,5 km"
+            },
+            {
+                id: 50,
+                q: "Un atleta corre per 20 minuti alla velocità media di 5 m/s. Quale distanza percorre?",
+                a: "6 km",
+                d: ["4,5 km", "10 km", "3 km"],
+                f: "t = 20 min × 60 = 1200 s\nd = t × Vm = 1200 s × 5 m/s = 6000 m = 6 km"
+            },
+            {
+                id: 51,
+                q: "Un atleta eroga una potenza di 150 W per 20 minuti. Calcola il lavoro che ha prodotto:",
+                a: "180 kJ",
+                d: ["3 kJ", "90 kJ", "270 kJ"],
+                f: "t = 20 min × 60 = 1200 s\nL = P × t = 150 W × 1200 s = 180.000 J = 180 kJ"
+            },
+            {
+                id: 52,
+                q: "Un atleta di massa 64 kg in piedi all'estremità di un trampolino lo abbassa di 20 cm. Calcola la costante elastica k del trampolino:",
+                a: "3,1 kN/m",
+                d: ["31,4 kN/m", "0,31 kN/m", "6,2 kN/m"],
+                f: "P = k · x  →  k = (m · g) / x\nk = (64 × 9,8) / 0,20 m = 627,2 / 0,2 = 3136 N/m ≈ 3,1 kN/m"
+            },
+            {
+                id: 53,
+                q: "Un atleta solleva un bilanciere da 60 kg ad un'altezza di 2 m in 1,5 s. Che potenza ha sviluppato?",
+                a: "0,8 kW",
+                d: ["1,2 kW", "1,8 kW", "0,4 kW"],
+                f: "L = m · g · h = 60 × 9,8 × 2 = 1176 J\nP = L / t = 1176 J / 1,5 s = 784 W ≈ 0,8 kW"
+            },
+            {
+                id: 54,
+                q: "Un atleta solleva un bilanciere da 80 kg ad una altezza di 2 m in 1,5 s. Calcola la potenza che ha sviluppato:",
+                a: "1 kW",
+                d: ["0,8 kW", "1,6 kW", "2,4 kW"],
+                f: "L = m · g · h = 80 × 9,8 × 2 = 1568 J\nP = L / t = 1568 J / 1,5 s = 1045 W ≈ 1 kW"
+            },
+            {
+                id: 55,
+                q: "Un'auto affronta una curva di raggio 30 m alla velocità di 20 m/s. Quanto vale la g-force che agisce sul pilota?",
+                a: "1,4 g",
+                d: ["0,7 g", "2,1 g", "3,0 g"],
+                f: "ac = v² / r = 20² / 30 = 400 / 30 = 13,3 m/s²\nGf = ac / 9,8 = 13,3 / 9,8 ≈ 1,4 g"
+            },
+            {
+                id: 56,
+                q: "Un'auto da corsa che procede a 180 km/h si arresta in 7 s. Calcola il valore medio della sua accelerazione:",
+                a: "-7,1 m/s²",
+                d: ["-25,7 m/s²", "-5,0 m/s²", "-10,7 m/s²"],
+                f: "Vi = 180 km/h : 3,6 = 50 m/s; Vf = 0 m/s\na = (Vf - Vi) / Δt = (0 - 50) / 7 s = -7,1 m/s²"
+            },
+            {
+                id: 57,
+                q: "Un'auto da corsa che procede a 126 km/h si arresta in 5 s. Calcola il valore medio della sua accelerazione:",
+                a: "-7 m/s²",
+                d: ["-25,2 m/s²", "-3,5 m/s²", "-9,8 m/s²"],
+                f: "v = 126 / 3,6 = 35 m/s\na = (0 - 35) / 5 = -7 m/s²"
+            },
+            {
+                id: 58,
+                q: "Un'auto da corsa di massa 700 kg è sottoposta a una deportanza (forza aerodinamica) di 1200 N. Se il coefficiente di attrito tra ruote e asfalto vale 0,9, la forza di attrito vale:",
+                a: "7,3 kN",
+                d: ["6,2 kN", "1,1 kN", "8,9 kN"],
+                f: "Forza normale N = m·g + F_aero = (700 × 9,8) + 1200 = 6860 + 1200 = 8060 N\nFa = μ · N = 0,9 × 8060 = 7254 N ≈ 7,3 kN"
+            },
+            {
+                id: 59,
+                q: "Un'auto da corsa frena da 180 a 72 km/h in 2,8 s; calcola il valore medio della sua decelerazione:",
+                a: "10,7 m/s²",
+                d: ["7,1 m/s²", "17,8 m/s²", "38,5 m/s²"],
+                f: "Vi = 180 / 3,6 = 50 m/s; Vf = 72 / 3,6 = 20 m/s\na = (20 - 50) / 2,8 = -30 / 2,8 = -10,7 m/s² (decelerazione 10,7 m/s²)"
+            },
+            {
+                id: 60,
+                q: "Un'auto da corsa parte da ferma e raggiunge i 100 km/h in 2,5 s. Calcola la sua accelerazione media:",
+                a: "11 m/s²",
+                d: ["6,5 m/s²", "9,3 m/s²", "4,5 m/s²"],
+                f: "Vf = 100 km/h : 3,6 = 27,78 m/s\na = (27,78 - 0) / 2,5 s = 11,1 m/s² ≈ 11 m/s² (nota nel PDF: risposta esatta 11 m/s²)."
+            },
+            {
+                id: 61,
+                q: "Un'auto di massa 800 kg passa dalla velocità di 108 km/h a quella di 36 km/h. Applicando il teorema dell'energia cinetica calcola il lavoro di frenata:",
+                a: "320 kJ",
+                d: ["225 kJ", "400 kJ", "160 kJ"],
+                f: "Vi = 108 / 3,6 = 30 m/s; Vf = 36 / 3,6 = 10 m/s\nΔEc = ½·800·10² - ½·800·30² = 40.000 - 360.000 = -320.000 J → L = 320 kJ"
+            },
+            {
+                id: 62,
+                q: "Un'auto di massa 900 kg passa dalla velocità di 72 km/h a quella di 108 km/h. Applicando il teorema dell'energia cinetica, calcola il lavoro compiuto dal motore:",
+                a: "225 kJ",
+                d: ["320 kJ", "405 kJ", "180 kJ"],
+                f: "Vi = 72 / 3,6 = 20 m/s; Vf = 108 / 3,6 = 30 m/s\nΔEc = ½·900·30² - ½·900·20² = 405.000 - 180.000 = 225.000 J = 225 kJ"
+            },
+            {
+                id: 63,
+                q: "Un'auto di massa 700 kg percorre una curva di raggio 40 m alla velocità di 25 m/s. Calcola la forza centripeta che agisce sull'auto:",
+                a: "11 kN",
+                d: ["4,4 kN", "17,5 kN", "22 kN"],
+                f: "Fc = (m · v²) / r\nFc = (700 kg × 25²) / 40 m = 437.500 / 40 = 10.937,5 N ≈ 11 kN"
+            },
+            {
+                id: 64,
+                q: "Un'auto di massa 800 kg percorre una curva di raggio 45 m alla velocità di 25 m/s. Calcola la forza centripeta che agisce sull'auto:",
+                a: "11 kN",
+                d: ["5,5 kN", "15 kN", "20 kN"],
+                f: "Fc = (m · v²) / r\nFc = (800 × 25²) / 45 = 500.000 / 45 = 11.111 N ≈ 11 kN"
+            },
+            {
+                id: 65,
+                q: "Un'auto sportiva passa da 0 a 100 km/h in 4,3 s; calcola il valore medio della sua accelerazione:",
+                a: "6,5 m/s²",
+                d: ["11,1 m/s²", "23,2 m/s²", "4,3 m/s²"],
+                f: "v = 100 / 3,6 = 27,8 m/s\na = 27,8 / 4,3 s = 6,5 m/s²"
+            },
+            {
+                id: 66,
+                q: "Un'auto sportiva passa da 0 a 100 km/h in 2,5 s; calcola il valore medio della sua accelerazione:",
+                a: "11 m/s²",
+                d: ["6,5 m/s²", "40 m/s²", "8,2 m/s²"],
+                f: "Vm/s = 100 / 3,6 = 27,78 m/s\na = (27,78 - 0) / 2,5 = 11,11 m/s² ≈ 11 m/s²"
+            },
+            {
+                id: 67,
+                q: "Un blocco di massa m = 10 kg è appeso a una molla di costante k = 2000 N/m. L'allungamento della molla è pari a:",
+                a: "5 cm",
+                d: ["10 cm", "20 cm", "0,5 cm"],
+                f: "Δx = F / k = (m · g) / k\nΔx = (10 kg × 9,8) / 2000 N/m = 98 / 2000 = 0,049 m ≈ 5 cm"
+            },
+            {
+                id: 68,
+                q: "Un blocco di massa m = 20 kg è appeso a una molla di costante k = 2000 N/m. L'allungamento della molla è pari a:",
+                a: "0,1 m",
+                d: ["5 cm", "30 cm", "4 cm"],
+                f: "Δx = F / k = (20 kg × 9,8) / 2000 N/m = 196 / 2000 = 0,098 m ≈ 0,1 m (10 cm)"
+            },
+            {
+                id: 69,
+                q: "Un ciclista avanza in pianura alla velocità costante di 40 km/h, incontrando una resistenza complessiva (resistenza del mezzo + attrito) di 15 N. Calcola quanta potenza sta erogando:",
+                a: "167 W",
+                d: ["600 W", "111 W", "250 W"],
+                f: "P = F · v\nv = 40 km/h : 3,6 = 11,11 m/s\nP = 15 N × 11,11 m/s = 166,65 W ≈ 167 W"
+            },
+            {
+                id: 70,
+                q: "Un cubo di alluminio (d = 2700 kg/m³) di lato 10 cm è appoggiato su un tavolo; calcola la pressione che esercita sulla sua superficie di appoggio:",
+                a: "2,6 kPa",
+                d: ["26,5 kPa", "0,26 kPa", "13,5 kPa"],
+                f: "P = F / S = (d · V · g) / l² = d · g · l\nP = 2700 kg/m³ × 9,8 × 0,10 m = 2646 Pa ≈ 2,6 kPa"
+            },
+            {
+                id: 71,
+                q: "Un cubetto di ferro di lato 10 cm viene immerso in acqua. Calcola la spinta idrostatica che riceve:",
+                a: "9,8 N",
+                d: ["98 N", "0,98 N", "78 N"],
+                f: "S = d_acqua · V · g\nV = (0,1 m)³ = 0,001 m³\nS = 1000 kg/m³ × 0,001 m³ × 9,8 = 9,8 N"
+            },
+            {
+                id: 72,
+                q: "Un cubo di legno galleggia sull'acqua (d = 1000 kg/m³); la sua parte immersa misura 1,5 m³, quella emersa 0,5 m³. Calcola quanto vale la densità del legno:",
+                a: "750 kg/m³",
+                d: ["800 kg/m³", "600 kg/m³", "500 kg/m³"],
+                f: "d_legno = d_acqua × (V_immerso / V_totale)\nd = 1000 × 1,5 / (1,5 + 0,5) = 1500 / 2,0 = 750 kg/m³"
+            },
+            {
+                id: 73,
+                q: "Un cubo di legno galleggia sull'acqua (d = 1000 kg/m³); la sua parte immersa misura 1,6 m³, quella emersa 0,4 m³. Calcola quanto vale la densità del legno:",
+                a: "800 kg/m³",
+                d: ["750 kg/m³", "400 kg/m³", "850 kg/m³"],
+                f: "d_legno = d_acqua × (V_immerso / V_totale)\nd = 1000 × 1,6 / (1,6 + 0,4) = 1600 / 2,0 = 800 kg/m³"
+            },
+            {
+                id: 74,
+                q: "Un disco viene lanciato con velocità 25 m/s e angolo 45°; calcola la sua gittata:",
+                a: "65 m",
+                d: ["32 m", "45 m", "90 m"],
+                f: "vx = 25 · cos(45°) = 17,8 m/s; vy = 25 · sin(45°) = 17,8 m/s\nsx = (2 · vx · vy) / g = (2 × 17,8 × 17,8) / 9,8 ≈ 65 m"
+            },
+            {
+                id: 75,
+                q: "Un fenomeno fisico può essere rappresentato con una sinusoide di periodo T = 0,2 s. Con quale frequenza minima deve essere campionato in base al teorema di Shannon-Nyquist?",
+                a: "10 Hz",
+                d: ["5 Hz", "15 Hz", "20 Hz"],
+                f: "Frequenza del segnale: f = 1 / T = 1 / 0,2 s = 5 Hz.\nPer il teorema di Shannon-Nyquist la frequenza minima di campionamento è fc ≥ 2·f = 10 Hz (nel PDF erano indicate le opzioni 15Hz-10Hz-20Hz-5Hz)."
+            },
+            {
+                id: 76,
+                q: "Un lanciatore del disco (m = 2 kg) applica al momento del distacco una forza centripeta di 1000 N. Sapendo che il disco descrive una circonferenza di diametro 1,8 m la sua velocità di uscita vale:",
+                a: "21 m/s",
+                d: ["30 m/s", "15 m/s", "45 m/s"],
+                f: "r = diametro / 2 = 0,9 m\nv = √(Fc · r / m) = √(1000 × 0,9 / 2) = √450 = 21,21 m/s ≈ 21 m/s"
+            },
+            {
+                id: 77,
+                q: "Un lanciatore del martello (m = 2 kg) scaglia il suo attrezzo alla velocità di 25 m/s. Sapendo che il martello descrive una circonferenza di diametro 3,6 m, calcola che forza centripeta ha applicato al momento del distacco:",
+                a: "694 N",
+                d: ["820 N", "342 N", "980 N"],
+                f: "r = 3,6 / 2 = 1,8 m\nFc = (m · v²) / r = (2 × 25²) / 1,8 = 1250 / 1,8 = 694 N"
+            },
+            {
+                id: 78,
+                q: "Un lanciatore del martello (m = 7,26 kg) rilascia l'attrezzo con una velocità di 23 m/s. Se la testa del martello percorre una circonferenza di raggio 2,1 m, quanto vale la forza centripeta applicata dal lanciatore?",
+                a: "1,8 kN",
+                d: ["0,9 kN", "3,6 kN", "2,4 kN"],
+                f: "Fc = (m · v²) / r = (7,26 × 23²) / 2,1 = 3840,5 / 2,1 = 1828 N ≈ 1,8 kN"
+            },
+            {
+                id: 79,
+                q: "Un litro d'acqua alla temperatura di 20 °C viene mescolato a due litri d'acqua alla temperatura di 30 °C. Calcolare la temperatura finale dell'acqua:",
+                a: "26,7 °C",
+                d: ["25,0 °C", "23,3 °C", "28,0 °C"],
+                f: "Tf = (m1·T1 + m2·T2) / (m1 + m2)\nTf = (1 × 20 + 2 × 30) / (1 + 2) = 80 / 3 = 26,67 °C ≈ 26,7 °C"
+            },
+            {
+                id: 80,
+                q: "Un martinetto idraulico ha il cilindro piccolo di raggio 10 cm e il cilindro grande di raggio 20 cm; calcola quanta forza si deve applicare sul cilindro piccolo per sollevare un'auto di massa 700 kg posta sul cilindro grande:",
+                a: "1715 N",
+                d: ["3430 N", "6860 N", "857 N"],
+                f: "Principio di Pascal: F1 / S1 = F2 / S2  →  F1 = F2 · (S1 / S2)\nS1 = π·0,1² = 0,0314 m²; S2 = π·0,2² = 0,1256 m²; F2 = 700 × 9,8 = 6860 N\nF1 = 6860 × (0,0314 / 0,1256) = 6860 / 4 = 1715 N"
+            },
+            {
+                id: 81,
+                q: "Un oggetto di massa 2 kg cade da un'altezza di 20 m. Con che velocità arriva sul suolo (trascurando gli attriti)?",
+                a: "20 m/s",
+                d: ["14 m/s", "28 m/s", "10 m/s"],
+                f: "v = √(2 · g · h) = √(2 × 9,8 × 20) = √392 = 19,8 m/s ≈ 20 m/s"
+            },
+            {
+                id: 82,
+                q: "Un oggetto di massa 3 kg cade da un'altezza di 20 m. Con che velocità arriva sul suolo (trascurando gli attriti)?",
+                a: "20 m/s (nel PDF indicato 24 m/s per calcolo √(3·9,8·20))",
+                d: ["15 m/s", "30 m/s", "12 m/s"],
+                f: "Formula fisica: v = √(2·g·h) = 19,8 ≈ 20 m/s (indipendente dalla massa).\nNota nel PDF: l'autore del documento ha calcolato √(3 × 9,8 × 20) = √588 = 24 m/s."
+            },
+            {
+                id: 83,
+                q: "Un oggetto rigido è libero di muoversi nello spazio; dire quanti gradi di libertà possiede:",
+                a: "6",
+                d: ["3", "5", "12"],
+                f: "6 gradi di libertà: 3 di tipo traslazionale e 3 di tipo rotazionale."
+            },
+            {
+                id: 84,
+                q: "Un orologio da sub è soggetto a una pressione di 2,6 MPa. Si trova alla profondità di:",
+                a: "270 m",
+                d: ["300 m", "200 m", "360 m"],
+                f: "h = P / (d · g) = 2.600.000 Pa / (1000 × 9,8) = 265,3 m ≈ 270 m (tra le opzioni 300m - 270m - 200m - 360m)"
+            },
+            {
+                id: 85,
+                q: "Un orologio da sub può scendere fino a 200 m sott'acqua. Quale pressione vige a quella profondità?",
+                a: "2 MPa",
+                d: ["20 MPa", "0,2 MPa", "1,5 MPa"],
+                f: "P = d · g · h = 1000 × 9,8 × 200 = 1.960.000 Pa ≈ 2 MPa"
+            },
+            {
+                id: 86,
+                q: "Un orologio da sub può scendere fino a 150 m sott'acqua. Quale pressione vige a quella profondità?",
+                a: "1,5 MPa",
+                d: ["15 MPa", "0,15 MPa", "2,5 MPa"],
+                f: "P = d · g · h = 1000 × 9,8 × 150 = 1.470.000 Pa ≈ 1,5 MPa"
+            },
+            {
+                id: 87,
+                q: "Un oscillatore armonico ha frequenza propria bassa se ha:",
+                a: "Molla cedevole e massa elevata",
+                d: ["Molla rigida e massa piccola", "Molla rigida e massa elevata", "Molla cedevole e massa piccola"],
+                f: "f = (1 / 2π) · √(k / m). Per avere una frequenza propria bassa occorre un piccolo k (molla cedevole) e una grande m (massa elevata)."
+            },
+            {
+                id: 88,
+                q: "Un oscillatore armonico ha frequenza propria elevata se ha:",
+                a: "Molla rigida e massa piccola",
+                d: ["Molla cedevole e massa elevata", "Molla cedevole e massa piccola", "Molla rigida e massa elevata"],
+                f: "f = (1 / 2π) · √(k / m). La frequenza aumenta se k è grande (molla rigida) e m è piccola."
+            },
+            {
+                id: 89,
+                q: "Un pallone che viene calciato con inclinazione di 15° rispetto all'orizzontale ha una gittata di 56 m. La velocità iniziale era:",
+                a: "33 m/s",
+                d: ["12 m/s", "24 m/s", "31 m/s"],
+                f: "v0 = √(d · g / sin(2θ))\nv = √(56 × 9,8 / sin(30°)) = √(548,8 / 0,5) ≈ 33 m/s"
+            },
+            {
+                id: 90,
+                q: "Un pallone viene calciato con inclinazione di 15° rispetto all'orizzontale con una velocità di 25 m/s. A quale distanza toccherà terra?",
+                a: "32 m",
+                d: ["64 m", "46 m", "18 m"],
+                f: "x = v² · sin(2θ) / g\nx = 25² × sin(30°) / 9,8 = 625 × 0,5 / 9,8 = 31,88 m ≈ 32 m"
+            },
+            {
+                id: 91,
+                q: "Un pallone viene calciato con inclinazione di 15° rispetto all'orizzontale con una velocità di 30 m/s. A quale distanza toccherà terra?",
+                a: "46 m",
+                d: ["32 m", "92 m", "65 m"],
+                f: "x = v² · sin(2θ) / g\nx = 30² × 0,5 / 9,8 = 450 / 9,8 = 45,91 m ≈ 46 m"
+            },
+            {
+                id: 92,
+                q: "Un pallone viene calciato con velocità 20 m/s e angolo 30°; calcola la sua gittata:",
+                a: "35 m",
+                d: ["20 m", "41 m", "17 m"],
+                f: "vx = 20 · cos(30°) = 17,3 m/s; vy = 20 · sin(30°) = 10 m/s\nsx = (2 · vx · vy) / g = (2 × 17,3 × 10) / 9,8 ≈ 35 m"
+            },
+            {
+                id: 93,
+                q: "Un paracadutista di massa 85 kg ha una costante aerodinamica pari a 100 kg/m; calcola la sua velocità limite:",
+                a: "2,9 m/s",
+                d: ["8,3 m/s", "1,4 m/s", "5,8 m/s"],
+                f: "All'equilibrio: m · g = k · v²  →  v = √(m · g / k)\nv = √(85 × 9,8 / 100) = √8,33 = 2,89 m/s ≈ 2,9 m/s"
+            },
+            {
+                id: 94,
+                q: "Un proiettile di massa 20 g viene sparato verso l'alto con velocità 200 m/s. Calcola l'altezza massima che raggiunge:",
+                a: "2041 m",
+                d: ["4082 m", "1020 m", "204 m"],
+                f: "h = v² / (2 · g)\nh = 200² / (2 × 9,8) = 40.000 / 19,6 = 2040,8 m ≈ 2041 m"
+            },
+            {
+                id: 95,
+                q: "Un remo da canottaggio è lungo 3 m. Lo scalmo è posto a 0,9 m dall'impugnatura. Calcolare il guadagno di questa leva:",
+                a: "0,4",
+                d: ["2,3", "3,3", "0,9"],
+                f: "bm = 0,9 m; br = 3 - 0,9 = 2,1 m\nG = bm / br = 0,9 / 2,1 = 0,428 ≈ 0,4"
+            },
+            {
+                id: 96,
+                q: "Un sasso di massa 0,5 kg viene lanciato verso l'alto con velocità 10 m/s. Quale altezza raggiunge?",
+                a: "5,1 m",
+                d: ["4 m", "14 m", "6,3 m"],
+                f: "h = ½ · v² / g = 10² / (2 × 9,8) = 100 / 19,6 = 5,1 m"
+            },
+            {
+                id: 97,
+                q: "Un sub si trova alla profondità di 25 m. Quanto vale la pressione cui è sottoposto?",
+                a: "245 kPa",
+                d: ["24,5 kPa", "2,45 MPa", "122 kPa"],
+                f: "P = d · g · h = 1000 × 9,8 × 25 = 245.000 Pa = 245 kPa"
+            },
+            {
+                id: 98,
+                q: "Un tuffatore di massa 70 kg si lancia da una piattaforma alta 10 m. Quando si trova all'altezza di 5 m la sua energia cinetica vale:",
+                a: "3,4 kJ",
+                d: ["6,8 kJ", "1,7 kJ", "9,8 kJ"],
+                f: "Δh = 10 - 5 = 5 m\nEc = m · g · Δh = 70 × 9,8 × 5 = 3430 J ≈ 3,4 kJ"
+            },
+            {
+                id: 99,
+                q: "Un tuffatore di massa 60 kg si trova sulla piattaforma dei tuffi, alta 10 m. Sapendo che il suo baricentro si trova a 0,9 m dal pavimento, calcola la sua energia potenziale:",
+                a: "6,4 kJ",
+                d: ["5,9 kJ", "5,3 kJ", "7,2 kJ"],
+                f: "h_tot = 10 + 0,9 = 10,9 m\nEp = m · g · h_tot = 60 × 9,8 × 10,9 = 6409,2 J ≈ 6,4 kJ"
+            },
+            {
+                id: 100,
+                q: "Un tuffatore si lancia da un'altezza di 15 m. Con che velocità entra in acqua?",
+                a: "17 m/s",
+                d: ["24 m/s", "12 m/s", "30 m/s"],
+                f: "Conservazione energia: m·g·h = ½·m·v²  →  v = √(2 · g · h)\nv = √(2 × 9,8 × 15) = √294 = 17,1 m/s ≈ 17 m/s"
+            },
+            {
+                id: 101,
+                q: "Un tuffatore si lancia dalla piattaforma ed esegue delle figure; quale di queste quantità è costante durante la sua caduta?",
+                a: "Il momento angolare",
+                d: ["La velocità angolare", "Il momento d'inerzia", "L'energia cinetica"],
+                f: "In assenza di momenti di forze esterne rispetto al baricentro, il momento angolare L = I · ω si conserva costante."
+            },
+            {
+                id: 102,
+                q: "Una bici ha una corona con 42 denti e un pignone con 19 denti. Il raggio della ruota è 350 mm. Quanti metri percorre la bici per ogni giro di pedivella?",
+                a: "4,9 m",
+                d: ["2,2 m", "6,3 m", "3,5 m"],
+                f: "R = Zc / Zp = 42 / 19 = 2,21\nd = R × 2πr = 2,21 × 6,28 × 0,35 m = 4,86 m ≈ 4,9 m"
+            },
+            {
+                id: 103,
+                q: "Una di queste unità di misura non fa parte del Sistema Internazionale:",
+                a: "kWh",
+                d: ["Joule", "Watt", "Newton"],
+                f: "Nel Sistema Internazionale (SI) l'unità di misura dell'energia è il Joule (J). Il kilowattora (kWh) è un'unità pratica."
+            },
+            {
+                id: 104,
+                q: "Una g-force di intensità 3g vale:",
+                a: "Circa 30 m/s²",
+                d: ["Circa 3 m/s²", "Circa 9,8 m/s²", "Circa 98 m/s²"],
+                f: "1g = 9,8 m/s²  →  3g = 3 × 9,8 = 29,4 m/s² ≈ 30 m/s²"
+            },
+            {
+                id: 105,
+                q: "Una macchina di rendimento η = 0,9 assorbe una potenza di 400 W. Calcola quanta potenza dissipa:",
+                a: "40 W",
+                d: ["360 W", "440 W", "90 W"],
+                f: "Pu = η · Pa = 0,9 × 400 = 360 W\nPotenza dissipata: Pd = Pa - Pu = 400 - 360 = 40 W"
+            },
+            {
+                id: 106,
+                q: "Una molla di costante elastica k = 10000 N/m si accorcia di 5 cm. Calcola l'energia elastica che accumula:",
+                a: "12,5 J",
+                d: ["8 J", "25 J", "7,5 J"],
+                f: "x = 5 cm = 0,05 m\nE = ½ · k · x² = 0,5 × 10000 × (0,05)² = 5000 × 0,0025 = 12,5 J"
+            },
+            {
+                id: 107,
+                q: "Una moto (m = 300 kg) procede a 90 km/h. Il coefficiente di attrito tra ruote e asfalto è 0,8. Calcola lo spazio di arresto della moto:",
+                a: "40 m",
+                d: ["25 m", "80 m", "52 m"],
+                f: "v = 90 / 3,6 = 25 m/s\nμ · m · g · d = ½ · m · v²  →  d = v² / (2 · μ · g) = 25² / (2 × 0,8 × 9,8) = 625 / 15,68 ≈ 40 m"
+            },
+            {
+                id: 108,
+                q: "Una nuotatrice completa una vasca in 12 bracciate, con una frequenza di 0,8 Hz. Calcola quanto tempo impiega:",
+                a: "15 s",
+                d: ["9,6 s", "12,8 s", "18 s"],
+                f: "Periodo di una bracciata: T = 1 / f = 1 / 0,8 = 1,25 s\nTempo totale: t = 12 × 1,25 s = 15 s"
+            },
+            {
+                id: 109,
+                q: "Una parete ha le due facce poste a temperature diverse. Solo uno di questi fattori non influenza la quantità di calore che la attraversa:",
+                a: "Massa della parete",
+                d: ["Superficie della parete", "Spessore della parete", "Differenza di temperatura tra le facce"],
+                f: "Legge di Fourier: Q/t = (λ · S · ΔT) / d. Dipende da conducibilità, superficie, ΔT e spessore, non direttamente dalla massa."
+            },
+            {
+                id: 110,
+                q: "Una pattinatrice su ghiaccio esegue una serie di piroette allontanando e avvicinando le braccia al corpo; quale grandezza rimane costante durante l'esercizio?",
+                a: "Momento angolare",
+                d: ["Velocità angolare", "Momento d'inerzia", "Energia cinetica rotazionale"],
+                f: "Si conserva il momento angolare (L = I · ω): avvicinando le braccia diminuisce I e aumenta la velocità di rotazione ω."
+            },
+            {
+                id: 111,
+                q: "Una pattinatrice su ghiaccio esegue una serie di piroette aprendo e chiudendo le braccia. Solo una delle seguenti grandezze si conserva costante durante il suo esercizio:",
+                a: "Il momento angolare",
+                d: ["La velocità periferica delle mani", "Il momento d'inerzia", "La velocità angolare"],
+                f: "Il momento angolare si conserva costante in assenza di momenti esterni significativi (ghiaccio senza attrito)."
+            },
+            {
+                id: 112,
+                q: "Una pattinatrice su ghiaccio esegue una serie di piroette; il suo momento di inerzia è massimo quando ha:",
+                a: "Braccia allargate",
+                d: ["Braccia conserte", "Braccia lungo i fianchi", "Braccia sollevate sopra la testa"],
+                f: "Il momento d'inerzia I = Σ m·r² aumenta con la distanza r dall'asse di rotazione: è massimo con le braccia allargate."
+            },
+            {
+                id: 113,
+                q: "Una pattinatrice su ghiaccio esegue una serie di piroette; il suo momento di inerzia è minimo quando ha:",
+                a: "Braccia conserte",
+                d: ["Braccia allargate", "Una gamba tesa lateralmente", "Braccia aperte a 90°"],
+                f: "Portando le braccia al petto (braccia conserte) la massa è più vicina all'asse di rotazione, quindi il momento d'inerzia è minimo."
+            },
+            {
+                id: 114,
+                q: "Una saltatrice in lungo di massa m = 65 kg termina la sua rincorsa con una velocità di 8,5 m/s. Quanto vale la sua energia cinetica?",
+                a: "2,3 kJ",
+                d: ["4,7 kJ", "1,1 kJ", "3,5 kJ"],
+                f: "Ec = ½ · m · v²\nEc = 0,5 × 65 × 8,5² = 0,5 × 65 × 72,25 = 2348 J ≈ 2,3 kJ"
+            },
+            {
+                id: 115,
+                q: "Una saltatrice in lungo di massa m = 60 kg termina la sua rincorsa con una velocità di 8,5 m/s. Quanto vale la sua energia cinetica?",
+                a: "2,2 kJ",
+                d: ["4,3 kJ", "1,5 kJ", "2,8 kJ"],
+                f: "Ec = ½ · m · v²\nEc = 0,5 × 60 × 8,5² = 30 × 72,25 = 2167,5 J ≈ 2,2 kJ"
+            },
+            {
+                id: 116,
+                q: "Una slitta di m = 20 kg ha una velocità iniziale di 5 m/s. A causa dell'attrito perde metà della sua energia cinetica. Qual è la sua velocità finale?",
+                a: "3,5 m/s",
+                d: ["2,5 m/s", "1,8 m/s", "4,1 m/s"],
+                f: "Ec_iniziale = ½ · 20 · 5² = 250 J  →  Ec_finale = 125 J\nvf = √(2 · 125 / 20) = √12,5 = 3,53 m/s ≈ 3,5 m/s"
+            },
+            {
+                id: 117,
+                q: "Una trasmissione a catena assorbe una potenza di 600 W e fornisce una potenza utile di 520 W. Calcola il suo rendimento:",
+                a: "0,87 (87%)",
+                d: ["1,15 (115%)", "0,75 (75%)", "0,92 (92%)"],
+                f: "η = Pu / Pa = 520 W / 600 W = 0,866 ≈ 0,87 (87%)"
+            },
+            {
+                id: 118,
+                q: "Una trasmissione a catena ha un rendimento del 90%. Se assorbe una potenza di 800 W, calcola quanta potenza utile fornisce:",
+                a: "720 W",
+                d: ["888 W", "640 W", "80 W"],
+                f: "Pu = η · Pa = 0,90 × 800 W = 720 W"
+            },
+            {
+                id: 119,
+                q: "Uno di questi dispositivi non è un trasduttore:",
+                a: "GPS",
+                d: ["Termocoppia", "Microfono", "Cella di carico (estensimetro)"],
+                f: "Il GPS è un sistema di radionavigazione satellitare, non un trasduttore fisico elementare."
+            },
+            {
+                id: 120,
+                q: "Uno scalatore si trova a un'altezza di 60 m rispetto al primo punto di sosta che è a 40 metri di altezza dalla base della parete su cui arrampica. La massa dello scalatore è di 80 kg. Quanto vale l'energia potenziale dello scalatore, avendo scelto come livello di riferimento la base della parete?",
+                a: "78,4 kJ",
+                d: ["47,0 kJ", "31,4 kJ", "98,0 kJ"],
+                f: "Altezza totale dalla base: h = 60 + 40 = 100 m\nEp = m · g · h = 80 × 9,8 × 100 = 78.400 J = 78,4 kJ"
+            },
+            {
+                id: 121,
+                q: "Uno solo di questi punti NON influenza la stabilità di un'imbarcazione:",
+                a: "Circocentro",
+                d: ["Baricentro", "Centro di carena", "Metacentro"],
+                f: "La stabilità di un galleggiante dipende dalle posizioni relative di baricentro, centro di carena e metacentro. Il circocentro è un ente geometrico dei triangoli."
+            },
+            {
+                id: 122,
+                q: "Uno sprinter corre i 100 m in 10,20'', compiendo 46 passi. Calcola la frequenza dei suoi passi:",
+                a: "4,5 Hz",
+                d: ["2,2 Hz", "9,8 Hz", "6,0 Hz"],
+                f: "f = passi / t = 46 / 10,20 s = 4,51 Hz ≈ 4,5 Hz"
+            },
+            {
+                id: 123,
+                q: "Uno sprinter di massa 90 kg accelera da fermo a 5 m/s in 2 s. Quanta potenza ha sviluppato?",
+                a: "560 W",
+                d: ["1125 W", "225 W", "900 W"],
+                f: "L = ΔEc = ½ · m · vf² = 0,5 × 90 × 5² = 1125 J\nP = L / t = 1125 J / 2 s = 562,5 W ≈ 560 W"
+            },
+            {
+                id: 124,
+                q: "Uno strato limite turbolento si distacca dal corpo:",
+                a: "Dopo di uno laminare",
+                d: ["Prima di uno laminare", "Contemporaneamente a uno laminare", "Mai, indipendentemente dalla velocità"],
+                f: "Lo strato limite turbolento possiede maggiore energia cinetica vicino alla parete e quindi si distacca (separazione) più tardi rispetto a uno laminare."
+            },
+            {
+                id: 125,
+                q: "Vogliamo che la ruota di una bici faccia 3 giri in corrispondenza di ogni giro della pedivella. Se la corona ha 42 denti, il pignone deve averne:",
+                a: "14",
+                d: ["21", "12", "18"],
+                f: "R = Zc / Zp = 3  →  Zp = Zc / 3 = 42 / 3 = 14 denti"
+            },
+            {
+                id: 126,
+                q: "Vogliamo che la ruota di una bici faccia 3 giri se la corona ha 42 denti. Il pignone ne ha:",
+                a: "14",
+                d: ["16", "28", "10"],
+                f: "Zp = Zc / R = 42 / 3 = 14 denti"
+            },
+            {
+                id: 127,
+                q: "Vogliamo che la ruota di una bici faccia 2,5 giri in corrispondenza di ogni giro della pedivella. Se la corona ha 50 denti, quanti deve averne il pignone?",
+                a: "20",
+                d: ["25", "15", "12"],
+                f: "R = Zc / Zp = 2,5  →  Zp = 50 / 2,5 = 20 denti"
+            }
+        ];
+
+        // ============================================================================
+        // STATO DELL'APPLICAZIONE
+        // ============================================================================
+        let state = {
+            mode: 'exam30',
+            questions: [],
+            currentIndex: 0,
+            correctCount: 0,
+            wrongCount: 0,
+            sessionMistakes: [], // { question, selectedAnswer }
+            answeredCurrent: false,
+            timerEnabled: true,
+            secondsElapsed: 0,
+            timerInterval: null,
+            savedMistakeIds: JSON.parse(localStorage.getItem('fisica_quiz_mistakes') || '[]')
+        };
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatTime(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const secs = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function switchView(viewId) {
+            ['view-home', 'view-quiz', 'view-results', 'view-study'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const navHomeBtn = document.getElementById('nav-home-btn');
+            if (viewId === 'view-home') {
+                navHomeBtn.classList.add('hidden');
+            } else {
+                navHomeBtn.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateMistakesBanner() {
+            const banner = document.getElementById('mistakes-banner');
+            const countEl = document.getElementById('saved-mistakes-count');
+            if (state.savedMistakeIds.length > 0) {
+                countEl.textContent = state.savedMistakeIds.length;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function saveMistakeId(id) {
+            if (!state.savedMistakeIds.includes(id)) {
+                state.savedMistakeIds.push(id);
+                localStorage.setItem('fisica_quiz_mistakes', JSON.stringify(state.savedMistakeIds));
+            }
+        }
+
+        function removeMistakeId(id) {
+            state.savedMistakeIds = state.savedMistakeIds.filter(item => item !== id);
+            localStorage.setItem('fisica_quiz_mistakes', JSON.stringify(state.savedMistakeIds));
+        }
+
+        function clearMistakes() {
+            state.savedMistakeIds = [];
+            localStorage.setItem('fisica_quiz_mistakes', '[]');
+            updateMistakesBanner();
+        }
+
+        // ============================================================================
+        // QUIZ LOGIC
+        // ============================================================================
+        function startQuiz(mode, forceShuffle = null) {
+            state.mode = mode;
+            const userShuffle = forceShuffle !== null ? forceShuffle : document.getElementById('opt-shuffle').checked;
+            state.timerEnabled = document.getElementById('opt-timer').checked;
+
+            let pool = [];
+            if (mode === 'exam30') {
+                pool = shuffleArray(QUESTIONS_DB).slice(0, 30);
+            } else if (mode === 'exam20') {
+                pool = shuffleArray(QUESTIONS_DB).slice(0, 20);
+            } else if (mode === 'all') {
+                pool = userShuffle ? shuffleArray(QUESTIONS_DB) : [...QUESTIONS_DB];
+            } else if (mode === 'block1') {
+                pool = QUESTIONS_DB.slice(0, 30);
+                if (userShuffle) pool = shuffleArray(pool);
+            } else if (mode === 'block2') {
+                pool = QUESTIONS_DB.slice(30, 60);
+                if (userShuffle) pool = shuffleArray(pool);
+            } else if (mode === 'block3') {
+                pool = QUESTIONS_DB.slice(60, 90);
+                if (userShuffle) pool = shuffleArray(pool);
+            } else if (mode === 'block4') {
+                pool = QUESTIONS_DB.slice(90, 127);
+                if (userShuffle) pool = shuffleArray(pool);
+            } else if (mode === 'mistakes') {
+                pool = QUESTIONS_DB.filter(q => state.savedMistakeIds.includes(q.id));
+                if (pool.length === 0) return;
+                if (userShuffle) pool = shuffleArray(pool);
+            }
+
+            state.questions = pool;
+            state.currentIndex = 0;
+            state.correctCount = 0;
+            state.wrongCount = 0;
+            state.sessionMistakes = [];
+            state.secondsElapsed = 0;
+
+            stopTimer();
+            const timerBadge = document.getElementById('quiz-timer-badge');
+            if (state.timerEnabled) {
+                timerBadge.classList.remove('hidden');
+                document.getElementById('quiz-timer').textContent = '00:00';
+                state.timerInterval = setInterval(() => {
+                    state.secondsElapsed++;
+                    document.getElementById('quiz-timer').textContent = formatTime(state.secondsElapsed);
+                }, 1000);
+            } else {
+                timerBadge.classList.add('hidden');
+            }
+
+            switchView('view-quiz');
+            renderQuestion();
+        }
+
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        function renderQuestion() {
+            state.answeredCurrent = false;
+            const qObj = state.questions[state.currentIndex];
+            const total = state.questions.length;
+
+            // Update header stats
+            document.getElementById('quiz-progress-text').textContent = `Domanda ${state.currentIndex + 1} di ${total}`;
+            document.getElementById('quiz-orig-id').textContent = `ID PDF #${qObj.id}`;
+            document.getElementById('question-badge').textContent = `Domanda #${qObj.id}`;
+            document.getElementById('quiz-score-correct').textContent = state.correctCount;
+            document.getElementById('quiz-score-wrong').textContent = state.wrongCount;
+
+            const pct = ((state.currentIndex + 1) / total) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            // Question text
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Hide explanation & disable next button
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            document.getElementById('next-btn-text').textContent =
+                (state.currentIndex === total - 1) ? 'Vedi Risultati' : 'Prossima Domanda';
+
+            // Prepare 4 shuffled options
+            const allOptions = shuffleArray([
+                { text: qObj.a, isCorrect: true },
+                ...qObj.d.map(distractor => ({ text: distractor, isCorrect: false }))
+            ]);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            allOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 flex items-center gap-3.5 group';
+                btn.dataset.correct = opt.isCorrect ? '1' : '0';
+                btn.dataset.text = opt.text;
+
+                btn.innerHTML = `
+                    <span class="opt-letter w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 transition">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-medium text-slate-800 text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+                    <span class="opt-status font-bold text-base shrink-0"></span>
+                `;
+
+                btn.addEventListener('click', () => handleAnswer(btn, opt.isCorrect, opt.text));
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect, selectedText) {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+
+            const qObj = state.questions[state.currentIndex];
+            const buttons = document.querySelectorAll('#options-container .option-btn');
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+                const btnIsCorrect = btn.dataset.correct === '1';
+                const letterBadge = btn.querySelector('.opt-letter');
+                const statusBadge = btn.querySelector('.opt-status');
+
+                if (btnIsCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    letterBadge.classList.remove('bg-slate-100', 'text-slate-700');
+                    letterBadge.classList.add('bg-emerald-600', 'text-white');
+                    statusBadge.textContent = '✓';
+                    statusBadge.classList.add('text-emerald-600');
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    letterBadge.classList.remove('bg-slate-100', 'text-slate-700');
+                    letterBadge.classList.add('bg-rose-600', 'text-white');
+                    statusBadge.textContent = '✕';
+                    statusBadge.classList.add('text-rose-600');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Update scores & mistakes tracking
+            if (isCorrect) {
+                state.correctCount++;
+                removeMistakeId(qObj.id);
+            } else {
+                state.wrongCount++;
+                state.sessionMistakes.push({
+                    question: qObj,
+                    selectedAnswer: selectedText
+                });
+                saveMistakeId(qObj.id);
+            }
+
+            document.getElementById('quiz-score-correct').textContent = state.correctCount;
+            document.getElementById('quiz-score-wrong').textContent = state.wrongCount;
+
+            // Show explanation box
+            const expBox = document.getElementById('explanation-box');
+            const expIcon = document.getElementById('explanation-icon');
+            const expTitle = document.getElementById('explanation-title');
+            const expFormula = document.getElementById('explanation-formula');
+
+            expBox.classList.remove('hidden', 'bg-emerald-50/90', 'border-emerald-200', 'bg-rose-50/90', 'border-rose-200');
+            expIcon.classList.remove('bg-emerald-600', 'bg-rose-600');
+            expTitle.classList.remove('text-emerald-900', 'text-rose-900');
+
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-50/90', 'border-emerald-200');
+                expIcon.classList.add('bg-emerald-600');
+                expIcon.textContent = '✓';
+                expTitle.classList.add('text-emerald-900');
+                expTitle.textContent = 'Risposta Esatta!';
+            } else {
+                expBox.classList.add('bg-rose-50/90', 'border-rose-200');
+                expIcon.classList.add('bg-rose-600');
+                expIcon.textContent = '✕';
+                expTitle.classList.add('text-rose-900');
+                expTitle.textContent = `Risposta Errata — Quella corretta è: ${qObj.a}`;
+            }
+
+            expFormula.textContent = qObj.f;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (!state.answeredCurrent) return;
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            stopTimer();
+            switchView('view-results');
+
+            const total = state.questions.length;
+            const pct = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+            document.getElementById('res-score').textContent = `${state.correctCount}/${total}`;
+            document.getElementById('res-percent').textContent = `${pct}%`;
+            document.getElementById('res-wrong').textContent = state.wrongCount;
+            document.getElementById('res-time').textContent = state.timerEnabled ? formatTime(state.secondsElapsed) : '--:--';
+
+            const iconEl = document.getElementById('result-badge-icon');
+            const subEl = document.getElementById('result-subtitle');
+            if (pct >= 80) {
+                iconEl.textContent = '🏆';
+                iconEl.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl shadow-md bg-emerald-100';
+                subEl.textContent = 'Ottimo risultato! Sei pronto per l\'esame di Fisica.';
+            } else if (pct >= 60) {
+                iconEl.textContent = '👍';
+                iconEl.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl shadow-md bg-indigo-100';
+                subEl.textContent = 'Buon lavoro! Rivedi gli errori qui sotto per perfezionare la preparazione.';
+            } else {
+                iconEl.textContent = '📚';
+                iconEl.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-3xl shadow-md bg-amber-100';
+                subEl.textContent = 'Continua ad allenarti sulle formule e riprova il quiz!';
+            }
+
+            const retryMistakesBtn = document.getElementById('res-retry-mistakes-btn');
+            const mistakesSection = document.getElementById('res-mistakes-section');
+            const mistakesList = document.getElementById('res-mistakes-list');
+
+            if (state.sessionMistakes.length > 0) {
+                retryMistakesBtn.classList.remove('hidden');
+                mistakesSection.classList.remove('hidden');
+                mistakesList.innerHTML = '';
+
+                state.sessionMistakes.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200';
+                    card.innerHTML = `
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-bold">Domanda #${item.question.id}</span>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">${item.question.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm mb-3">
+                            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+                                <span class="font-bold block text-[11px] uppercase text-rose-600">La tua risposta:</span>
+                                ${item.selectedAnswer}
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                                <span class="font-bold block text-[11px] uppercase text-emerald-600">Risposta corretta:</span>
+                                ${item.question.a}
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Formula:</span>
+                            <p class="font-mono-formula text-xs text-slate-700 whitespace-pre-line">${item.question.f}</p>
+                        </div>
+                    `;
+                    mistakesList.appendChild(card);
+                });
+            } else {
+                retryMistakesBtn.classList.add('hidden');
+                mistakesSection.classList.add('hidden');
+            }
+        }
+
+        function retrySessionMistakes() {
+            if (state.sessionMistakes.length === 0) return;
+            state.questions = state.sessionMistakes.map(m => m.question);
+            state.currentIndex = 0;
+            state.correctCount = 0;
+            state.wrongCount = 0;
+            state.sessionMistakes = [];
+            state.secondsElapsed = 0;
+
+            stopTimer();
+            if (state.timerEnabled) {
+                document.getElementById('quiz-timer').textContent = '00:00';
+                state.timerInterval = setInterval(() => {
+                    state.secondsElapsed++;
+                    document.getElementById('quiz-timer').textContent = formatTime(state.secondsElapsed);
+                }, 1000);
+            }
+            switchView('view-quiz');
+            renderQuestion();
+        }
+
+        function restartSameMode() {
+            startQuiz(state.mode);
+        }
+
+        function goHome() {
+            stopTimer();
+            updateMistakesBanner();
+            switchView('view-home');
+        }
+
+        // ============================================================================
+        // MODAL LOGIC
+        // ============================================================================
+        function confirmQuitQuiz() {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = 'Termina la sessione?';
+            document.getElementById('modal-msg').textContent = 'I progressi della sessione attuale andranno persi, ma gli errori già registrati resteranno salvati per il ripasso.';
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.onclick = () => {
+                closeModal();
+                goHome();
+            };
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // ============================================================================
+        // STUDY / ARCHIVE MODE
+        // ============================================================================
+        function openStudyMode() {
+            stopTimer();
+            switchView('view-study');
+            document.getElementById('study-search').value = '';
+            renderStudyList(QUESTIONS_DB);
+        }
+
+        function filterStudyList() {
+            const term = document.getElementById('study-search').value.trim().toLowerCase();
+            if (!term) {
+                renderStudyList(QUESTIONS_DB);
+                return;
+            }
+            const filtered = QUESTIONS_DB.filter(item =>
+                item.id.toString() === term ||
+                item.q.toLowerCase().includes(term) ||
+                item.a.toLowerCase().includes(term) ||
+                item.f.toLowerCase().includes(term)
+            );
+            renderStudyList(filtered);
+        }
+
+        function renderStudyList(items) {
+            const listEl = document.getElementById('study-list');
+            document.getElementById('study-count-label').textContent = `Visualizzate ${items.length} domande su ${QUESTIONS_DB.length}`;
+            listEl.innerHTML = '';
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
+                        Nessuna domanda trovata con i criteri cercati.
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-indigo-200 transition';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">#${item.id}</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold text-right">✓ ${item.a}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-3 leading-snug">${item.q}</h4>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Formula e Svolgimento:</span>
+                        <p class="font-mono-formula text-xs text-slate-700 whitespace-pre-line leading-relaxed">${item.f}</p>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        // ============================================================================
+        // KEYBOARD SHORTCUTS (1-4 to answer, Enter for Next)
+        // ============================================================================
+        document.addEventListener('keydown', (e) => {
+            const quizVisible = !document.getElementById('view-quiz').classList.contains('hidden');
+            if (!quizVisible) return;
+
+            if (['1', '2', '3', '4'].includes(e.key) && !state.answeredCurrent) {
+                const idx = parseInt(e.key, 10) - 1;
+                const btns = document.querySelectorAll('#options-container .option-btn');
+                if (btns[idx]) btns[idx].click();
+            } else if (e.key === 'Enter' && state.answeredCurrent) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+
+        // Init
+        updateMistakesBanner();
+    </script>
+</body>
+</html>
